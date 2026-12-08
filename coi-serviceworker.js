@@ -1,0 +1,33 @@
+/*! coi-serviceworker — adds COOP/COEP headers via service worker */
+
+if (typeof window === "undefined") {
+	// Service worker context
+	self.addEventListener("install", () => self.skipWaiting());
+	self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
+	self.addEventListener("fetch", (e) => {
+		if (e.request.cache === "only-if-cached" && e.request.mode !== "same-origin") return;
+		e.respondWith(
+			fetch(e.request).then((r) => {
+				if (r.status === 0) return r;
+				const h = new Headers(r.headers);
+				h.set("Cross-Origin-Embedder-Policy", "credentialless");
+				h.set("Cross-Origin-Opener-Policy", "same-origin");
+				return new Response(r.body, { status: r.status, statusText: r.statusText, headers: h });
+			})
+		);
+	});
+} else {
+	// Window context — register and reload
+	(async () => {
+		if (window.crossOriginIsolated) return;
+		const r = await navigator.serviceWorker.register(window.document.currentScript.src);
+		if (r.active && !navigator.serviceWorker.controller) {
+			window.location.reload();
+		} else if (!r.active) {
+			const w = r.installing || r.waiting;
+			w.addEventListener("statechange", () => {
+				if (w.state === "activated") window.location.reload();
+			});
+		}
+	})();
+}
