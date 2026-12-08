@@ -1,7 +1,6 @@
 /*! coi-serviceworker — adds COOP/COEP headers via service worker */
 
 if (typeof window === "undefined") {
-	// Service worker context
 	self.addEventListener("install", () => self.skipWaiting());
 	self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
 	self.addEventListener("fetch", (e) => {
@@ -17,7 +16,6 @@ if (typeof window === "undefined") {
 		);
 	});
 } else {
-	// Window context — register and reload
 	(async () => {
 		if (window.crossOriginIsolated) return;
 		const r = await navigator.serviceWorker.register(window.document.currentScript.src);
