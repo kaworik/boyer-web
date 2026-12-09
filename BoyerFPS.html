@@ -109,7 +109,7 @@ body {
 
 		<script src="BoyerFPS.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"BoyerFPS","experimentalVK":false,"fileSizes":{"BoyerFPS.pck":288312444,"BoyerFPS.wasm":1601076},"focusCanvas":true,"gdextensionLibs":["libterrain.web.release.wasm32.threads.wasm"],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"BoyerFPS","experimentalVK":false,"fileSizes":{"BoyerFPS.pck":166097244,"BoyerFPS.wasm":1601076},"focusCanvas":true,"gdextensionLibs":["libterrain.web.release.wasm32.threads.wasm"],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = true;
 const engine = new Engine(GODOT_CONFIG);
 
@@ -211,12 +211,6 @@ const engine = new Engine(GODOT_CONFIG);
 			setStatusMode('hidden');
 		}, displayFailureNotice);
 	}
-
-	document.getElementById('canvas').addEventListener('click', function () {
-		if (!document.pointerLockElement) {
-			this.requestPointerLock().catch(() => {});
-		}
-	});
 }());
 		</script>
 	</body>
