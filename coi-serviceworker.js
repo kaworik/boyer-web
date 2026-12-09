@@ -9,6 +9,7 @@ if (typeof window === "undefined") {
         const h = new Headers(r.headers);
         h.set("Cross-Origin-Embedder-Policy", "credentialless");
         h.set("Cross-Origin-Opener-Policy", "same-origin");
+        h.set("Permissions-Policy", "pointer-lock=*, fullscreen=*, autoplay=*");
         return new Response(r.body, { status: r.status, statusText: r.statusText, headers: h });
       })
     );

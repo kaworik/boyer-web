@@ -211,6 +211,12 @@ const engine = new Engine(GODOT_CONFIG);
 			setStatusMode('hidden');
 		}, displayFailureNotice);
 	}
+
+	document.getElementById('canvas').addEventListener('click', function () {
+		if (!document.pointerLockElement) {
+			this.requestPointerLock().catch(() => {});
+		}
+	});
 }());
 		</script>
 	</body>
