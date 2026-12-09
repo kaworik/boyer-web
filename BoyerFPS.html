@@ -38,7 +38,7 @@ body {
 }
 
 #status {
-	background-color: #000000;
+	background-color: #0a0a0a;
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
@@ -50,6 +50,7 @@ body {
 	max-height: 100%;
 	max-width: 100%;
 	margin: auto;
+	filter: invert(1);
 }
 
 #status-splash.show-image--false {
@@ -71,9 +72,45 @@ body {
 }
 
 #status-progress {
-	bottom: 10%;
+	position: fixed;
+	bottom: 42%;
+	left: 50%;
+	transform: translateX(-50%);
 	width: 50%;
-	margin: 0 auto;
+	max-width: 600px;
+	height: 12px;
+	appearance: none;
+	-webkit-appearance: none;
+	border: none;
+	border-radius: 6px;
+	background: rgba(255,255,255,0.1);
+	overflow: hidden;
+}
+
+#status-progress::-webkit-progress-bar {
+	background: rgba(255,255,255,0.1);
+	border-radius: 6px;
+}
+
+#status-progress::-webkit-progress-value {
+	background: rgba(255,255,255,0.7);
+	border-radius: 6px;
+}
+
+#status-progress::-moz-progress-bar {
+	background: rgba(255,255,255,0.7);
+	border-radius: 6px;
+}
+
+#status-text {
+	position: fixed;
+	bottom: 38%;
+	left: 50%;
+	transform: translateX(-50%);
+	font-family: monospace;
+	font-size: 16px;
+	color: rgba(255,255,255,0.6);
+	text-align: center;
 }
 
 #status-notice {
@@ -104,6 +141,7 @@ body {
 		<div id="status">
 			<img id="status-splash" class="show-image--true fullsize--true use-filter--true" src="BoyerFPS.png" alt="">
 			<progress id="status-progress"></progress>
+			<div id="status-text">Downloading</div>
 			<div id="status-notice"></div>
 		</div>
 
@@ -197,14 +235,23 @@ const engine = new Engine(GODOT_CONFIG);
 		}
 	} else {
 		setStatusMode('progress');
+		const statusText = document.getElementById('status-text');
 		engine.startGame({
 			'onProgress': function (current, total) {
 				if (current > 0 && total > 0) {
 					statusProgress.value = current;
 					statusProgress.max = total;
+					const pct = Math.round(current / total * 100);
+					const mb = (current / 1048576).toFixed(0);
+					const totalMb = (total / 1048576).toFixed(0);
+					statusText.textContent = 'Downloading ' + mb + ' / ' + totalMb + ' MB (' + pct + '%)';
+					if (pct >= 100) {
+						statusText.textContent = 'Starting engine';
+					}
 				} else {
 					statusProgress.removeAttribute('value');
 					statusProgress.removeAttribute('max');
+					statusText.textContent = 'Downloading';
 				}
 			},
 		}).then(() => {
